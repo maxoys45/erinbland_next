@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@theme {
+  --font-sans: "Quicksand", "sans-serif";
+  --font-serif: "Gloock", serif;
+  --tw-ease: ease-in-out;
+  --tw-duration: 0.25s;
+  --color-eb-green: #d3e2de;
+  --color-eb-green-light: #e3f0ed;
+}
+
+@layer base {
+  html {
+    @apply text-gray-600;
+    scrollbar-gutter: stable;
+  }
+
+  body {
+    @apply flex min-h-dvh flex-col font-sans;
+
+    &.no-overflow {
+      @apply overflow-hidden;
+    }
+  }
+
+  #root {
+    @apply flex grow flex-col;
+  }
+
+  h1 {
+    @apply font-serif text-3xl uppercase tracking-widest md:text-4xl;
+  }
+
+  a {
+    @apply transition-colors hover:text-black;
+  }
+}
+
+@layer components {
+  .navlink {
+    @apply relative block md:inline-block after:pointer-events-none after:absolute after:left-0 after:top-full after:block after:h-px after:w-screen after:bg-black after:opacity-0 after:transition-[opacity,translate] max-md:after:delay-500 md:after:left-auto md:after:right-0 md:after:translate-x-[-100%] md:after:duration-500;
+  }
+}
